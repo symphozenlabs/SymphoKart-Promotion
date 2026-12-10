@@ -1,25 +1,20 @@
 <script>
-	import BotChat from './BotChat.svelte';
+	import AutopilotConsole from './AutopilotConsole.svelte';
 	import Icon from './Icon.svelte';
 
 	// Headline split into words so each can rise in on its own beat.
 	const line = [
 		{ w: 'Your' },
 		{ w: 'ecommerce' },
-		{ w: 'store' },
-		{ w: 'can' },
-		{ w: 'now' },
-		{ w: 'be' },
-		{ w: 'run' },
-		{ w: 'through' },
-		{ w: 'a' },
-		{ w: 'bot.', em: true }
+		{ w: 'store,' },
+		{ w: 'on' },
+		{ w: 'autopilot.', em: true }
 	];
 
 	/** @type {HTMLElement | undefined} */
 	let visual = $state();
 
-	// gentle parallax tilt on the chat mock-up following the pointer
+	// gentle parallax tilt on the console mock-up following the pointer
 	function tilt(/** @type {PointerEvent} */ e) {
 		if (!visual || matchMedia('(pointer: coarse)').matches) return;
 		const r = visual.getBoundingClientRect();
@@ -39,7 +34,7 @@
 	<div class="container hero-grid">
 		<div class="copy">
 			<p class="eyebrow a" style="--d: 0ms">
-				<span class="idx">SYMPHOKART</span> Commerce, conversationally
+				<span class="idx">SYMPHOKART</span> Commerce that runs itself
 			</p>
 
 			<h1>
@@ -49,14 +44,14 @@
 			</h1>
 
 			<p class="lede a" style="--d: 850ms">
-				Add products, take orders, check stock and message customers, all from a chat.
-				SymphoKart brings your online store, in-store counter and social channels into one
-				system you can run from WhatsApp.
+				Orders confirmed, stock synced, products published and customers followed up,
+				automatically. Across your website, counter POS, Instagram and WhatsApp. You step in
+				only when you want to, from a dashboard or a quick chat.
 			</p>
 
 			<div class="ctas a" style="--d: 1000ms">
 				<a class="button button-primary" href="#contact">Book a demo <Icon name="arrow" size={16} /></a>
-				<a class="button button-secondary" href="#bot">See how the bot works</a>
+				<a class="button button-secondary" href="#bot">See how it works</a>
 			</div>
 
 			<ul class="pills a" style="--d: 1150ms">
@@ -69,16 +64,16 @@
 		<!-- svelte-ignore a11y_no_static_element_interactions -->
 		<div class="visual a" style="--d: 500ms" onpointermove={tilt} onpointerleave={untilt}>
 			<div class="tilt" bind:this={visual}>
-				<BotChat />
+				<AutopilotConsole />
 			</div>
 
 			<div class="float f1">
-				<span class="fi"><Icon name="sync" size={16} /></span>
-				<div><strong>Stock synced</strong><small>POS ↔ Web ↔ Instagram</small></div>
+				<span class="fi"><Icon name="bell" size={16} /></span>
+				<div><strong>Works while you sleep</strong><small>2:14 AM order handled</small></div>
 			</div>
 			<div class="float f2">
-				<span class="fi"><Icon name="cart" size={16} /></span>
-				<div><strong>New order #2041</strong><small>via Instagram · ₹2,998</small></div>
+				<span class="fi"><Icon name="bolt" size={16} /></span>
+				<div><strong>3.5 hours saved today</strong><small>by autopilot</small></div>
 			</div>
 		</div>
 	</div>
@@ -135,7 +130,7 @@
 	}
 	h1 {
 		margin: 1.5rem 0 1.75rem;
-		font-size: clamp(2.7rem, 5vw, 4.8rem);
+		font-size: clamp(3rem, 6vw, 5.8rem);
 	}
 	.word {
 		display: inline-block;
@@ -205,8 +200,8 @@
 		color: var(--color-primary);
 	}
 	.f1 {
-		left: -2.5rem;
-		top: 22%;
+		left: -3rem;
+		top: 41%;
 	}
 	.f2 {
 		right: -1.5rem;

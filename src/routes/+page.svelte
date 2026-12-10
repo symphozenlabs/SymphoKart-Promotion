@@ -12,9 +12,9 @@
 	import Cta from '#lib/components/Cta.svelte';
 	import Footer from '#lib/components/Footer.svelte';
 
-	const title = 'SymphoKart: your ecommerce store, run through a bot';
+	const title = 'SymphoKart: your ecommerce store, on autopilot';
 	const description =
-		'Run your online store, offline POS, inventory, Instagram selling and CRM from WhatsApp. Unlimited themes. Lifetime licence or pay as you go. By SymphoZen Labs.';
+		'Put your ecommerce store on autopilot: online store, offline POS, inventory sync, Instagram selling and CRM, run automatically and managed from WhatsApp. Unlimited themes. Lifetime licence or pay as you go. By SymphoZen Labs.';
 </script>
 
 <svelte:head>
