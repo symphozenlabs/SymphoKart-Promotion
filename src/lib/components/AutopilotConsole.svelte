@@ -416,6 +416,45 @@
 		gap: 0.35rem;
 		color: var(--color-primary-soft);
 	}
+	/* compact console on short (laptop-height) desktop screens */
+	@media (max-height: 900px) and (min-width: 961px) {
+		.body {
+			padding: 1.1rem 1.4rem 0.8rem;
+		}
+		.metrics {
+			margin: 1rem 0 0.6rem;
+		}
+		.metrics > div {
+			padding-block: 0.7rem;
+		}
+		.metrics strong {
+			font-size: 1.45rem;
+		}
+		.chart {
+			height: 3rem;
+		}
+		.feed-head {
+			margin: 0.7rem 0 0.4rem;
+		}
+		.feed {
+			min-height: 0;
+		}
+		.feed li {
+			padding-block: 0.38rem;
+		}
+		.feed li:nth-child(n + 4) {
+			display: none;
+		}
+	}
+	@media (max-height: 720px) and (min-width: 961px) {
+		.chart,
+		.caption {
+			display: none;
+		}
+		.feed li:nth-child(n + 3) {
+			display: none;
+		}
+	}
 	@media (max-width: 520px) {
 		.body {
 			padding: 1.1rem 1rem 0.8rem;

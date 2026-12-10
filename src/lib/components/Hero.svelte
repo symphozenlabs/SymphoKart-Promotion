@@ -90,7 +90,8 @@
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
-		padding: clamp(3rem, 7vw, 6rem) 0 4.5rem;
+		/* vertical rhythm scales with viewport height so the hero fits short laptop screens */
+		padding: clamp(1.75rem, 6vh, 6rem) 0 clamp(2.75rem, 7vh, 4.5rem);
 		background: linear-gradient(180deg, var(--color-page), var(--color-page) 70%, var(--color-surface-soft));
 		border-bottom: 1px solid var(--color-border);
 		overflow: hidden;
@@ -129,8 +130,9 @@
 		gap: clamp(2.5rem, 5vw, 5rem);
 	}
 	h1 {
-		margin: 1.5rem 0 1.75rem;
-		font-size: clamp(3rem, 6vw, 5.8rem);
+		margin: clamp(0.8rem, 2.2vh, 1.5rem) 0 clamp(1rem, 2.6vh, 1.75rem);
+		/* bounded by width AND height: never taller than the window allows */
+		font-size: clamp(2.6rem, min(6vw, 9.2vh), 5.8rem);
 	}
 	.word {
 		display: inline-block;
@@ -145,13 +147,13 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.75rem;
-		margin-top: 2.25rem;
+		margin-top: clamp(1.25rem, 3.5vh, 2.25rem);
 	}
 	.pills {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.5rem 1.4rem;
-		margin-top: 2rem;
+		margin-top: clamp(1rem, 3vh, 2rem);
 		font-size: 0.78rem;
 		color: var(--color-text-muted);
 	}
@@ -253,6 +255,12 @@
 		}
 	}
 
+	@media (max-height: 720px) and (min-width: 961px) {
+		.pills,
+		.scroll-cue {
+			display: none;
+		}
+	}
 	@media (max-width: 1100px) {
 		.f1 {
 			left: -1rem;
